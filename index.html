@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,6 +56,7 @@
       <nav class="nav-menu">
         <button class="nav-item active" data-tab="dashboard">🏠 Tổng Quan & Lộ Trình</button>
         <button class="nav-item" data-tab="diagnostic">🎯 Test Đầu Vào (20 Câu)</button>
+        <button class="nav-item" data-tab="daily_vocab">📅 Học 20 Từ/Ngày & Viết Câu</button>
         <button class="nav-item" data-tab="knowledge">📚 Kho Từ Vựng・Kanji・Ngữ Pháp</button>
         <button class="nav-item" data-tab="game1">⚔️ Game 1: Vocabulary Quest</button>
         <button class="nav-item" data-tab="game2">👹 Game 2: Boss Battle</button>
@@ -73,7 +74,8 @@
           🌸 Chào mừng Chiến binh N4! Đã lưu tiến độ tự động trên trình duyệt.
         </div>
         <div class="topbar-actions">
-          <button id="btn-advance-day" class="btn-sm btn-outline" title="Mô phỏng sang ngày tiếp theo để kiểm tra chu kỳ ôn tập SRS (Ngày 1→2→4→7→14→30)">📅 Sang Ngày Học Tiếp (+1 Ngày SRS)</button>
+          <button id="btn-theme-toggle" class="btn-sm btn-outline" title="Chuyển đổi giao diện Trắng / Tối">🌙 Theme Tối</button>
+          <button id="btn-advance-day" class="btn-sm btn-outline" title="Mô phỏng sang ngày tiếp theo để kiểm tra chu kỳ ôn tập SRS (Ngày 1→2→4→7→14→30)">📅 +1 Ngày SRS</button>
           <button id="btn-reset-progress" class="btn-sm btn-danger-ghost" title="Xóa dữ liệu học lại từ đầu">⚙️ Reset</button>
         </div>
       </header>
@@ -83,6 +85,9 @@
       </div>
     </main>
   </div>
+
+  <!-- FLOATING JAPANESE HOVER TOOLTIP -->
+  <div id="jp-hover-tooltip" class="jp-tooltip" hidden></div>
 
   <!-- TOAST NOTIFICATION -->
   <div id="toast-container" class="toast-container"></div>
