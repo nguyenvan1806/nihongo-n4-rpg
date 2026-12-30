@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nihongo N4 Quest RPG — Hệ Thống Luyện Thi JLPT N4 & NAT-TEST 4Q</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- SIDEBAR NAVIGATION & PLAYER HUD -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo">⛩️</span>
+        <div>
+          <h1>N4 QUEST RPG</h1>
+          <p>JLPT N4 & NAT-TEST 4Q</p>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <div class="level-badge" id="hud-level-badge">LV.1</div>
+        <div class="player-meta">
+          <div class="player-title" id="hud-level-title">N4 Beginner</div>
+          <div class="xp-text"><span id="hud-xp">0</span> / <span id="hud-next-xp">200</span> XP</div>
+        </div>
+        <div class="xp-bar-track">
+          <div class="xp-bar-fill" id="hud-xp-bar" style="width: 0%"></div>
+        </div>
+        <div class="hud-mini-stats">
+          <span title="Chuỗi ngày học">🔥 Ngày <b id="hud-day">1</b></span>
+          <span title="Từ đã thuộc vững">🟢 Nhớ: <b id="hud-mastered">0</b></span>
+          <span title="Từ cần ôn SRS">🔁 Ôn: <b id="hud-review-count">0</b></span>
+        </div>
+      </div>
+
+      <!-- 120-MINUTE DAILY STUDY TIMER -->
+      <div class="timer-widget">
+        <div class="timer-header">
+          <span>⏱️ Lịch 120 Phút/Ngày</span>
+          <span id="timer-display" class="timer-clock">25:00</span>
+        </div>
+        <select id="timer-phase-select" class="timer-select">
+          <option value="25">1. Từ vựng & Kanji (25p)</option>
+          <option value="25">2. Ngữ pháp N4 (25p)</option>
+          <option value="25">3. Game & Quiz (25p)</option>
+          <option value="25">4. Tiểu thuyết / Đọc hiểu (25p)</option>
+          <option value="20">5. Kiểm tra tổng hợp (20p)</option>
+        </select>
+        <div class="timer-controls">
+          <button id="btn-timer-toggle" class="btn-xs btn-primary">▶ Bắt đầu</button>
+          <button id="btn-timer-reset" class="btn-xs btn-ghost">↺ Đặt lại</button>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">🏠 Tổng Quan & Lộ Trình</button>
+        <button class="nav-item" data-tab="diagnostic">🎯 Test Đầu Vào (20 Câu)</button>
+        <button class="nav-item" data-tab="knowledge">📚 Kho Từ Vựng・Kanji・Ngữ Pháp</button>
+        <button class="nav-item" data-tab="game1">⚔️ Game 1: Vocabulary Quest</button>
+        <button class="nav-item" data-tab="game2">👹 Game 2: Boss Battle</button>
+        <button class="nav-item" data-tab="game3">🗾 Game 3: Survival Japanese</button>
+        <button class="nav-item" data-tab="game4">🧠 Game 4: Memory & SRS</button>
+        <button class="nav-item" data-tab="game5">🏆 Game 5: Exam Simulator</button>
+        <button class="nav-item" data-tab="novel">📖 Tiểu Thuyết: 桜寮の鍵</button>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="main-content">
+      <header class="topbar">
+        <div id="topbar-status" class="status-pill">
+          🌸 Chào mừng Chiến binh N4! Đã lưu tiến độ tự động trên trình duyệt.
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-advance-day" class="btn-sm btn-outline" title="Mô phỏng sang ngày tiếp theo để kiểm tra chu kỳ ôn tập SRS (Ngày 1→2→4→7→14→30)">📅 Sang Ngày Học Tiếp (+1 Ngày SRS)</button>
+          <button id="btn-reset-progress" class="btn-sm btn-danger-ghost" title="Xóa dữ liệu học lại từ đầu">⚙️ Reset</button>
+        </div>
+      </header>
+
+      <div id="view-container" class="view-container">
+        <!-- Views rendered dynamically by app.js -->
+      </div>
+    </main>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
